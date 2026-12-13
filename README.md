@@ -602,7 +602,7 @@ carries `constraints`, `quote` and `supported_formats` when the response had the
 
 ```bash
 # Clone the repository
-git clone https://github.com/YevheniiM/gofetch-client.git
+git clone https://github.com/gofetch-io/gofetch-client.git
 cd gofetch-client
 
 # Install in development mode
@@ -791,6 +791,6 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Links
 
-- **Documentation**: https://github.com/YevheniiM/gofetch-client#readme
-- **Issues**: https://github.com/YevheniiM/gofetch-client/issues
+- **Documentation**: https://github.com/gofetch-io/gofetch-client#readme
+- **Issues**: https://github.com/gofetch-io/gofetch-client/issues
 - **GoFetch.io**: https://go-fetch.io

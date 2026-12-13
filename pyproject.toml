@@ -71,10 +71,10 @@ all = [
 
 [project.urls]
 Homepage = "https://go-fetch.io"
-Documentation = "https://github.com/YevheniiM/gofetch-client#readme"
-Repository = "https://github.com/YevheniiM/gofetch-client"
-Issues = "https://github.com/YevheniiM/gofetch-client/issues"
-Changelog = "https://github.com/YevheniiM/gofetch-client/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/gofetch-io/gofetch-client#readme"
+Repository = "https://github.com/gofetch-io/gofetch-client"
+Issues = "https://github.com/gofetch-io/gofetch-client/issues"
+Changelog = "https://github.com/gofetch-io/gofetch-client/blob/master/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
