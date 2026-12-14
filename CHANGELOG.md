@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-14
+
+### Changed
+
+- The repository moved to the GoFetch organization: project URLs now point at
+  https://github.com/gofetch-io/gofetch-client (the old URLs redirect).
+
 ### Removed
 
 - Python 3.9 support (end of life since October 2025). The package now requires Python 3.10 or newer.
