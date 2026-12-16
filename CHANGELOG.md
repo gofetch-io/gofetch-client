@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-16
+
+### Changed
+
+- Docs: neutral example webhook URL in webhook docstrings.
+
 ## [0.8.1] - 2026-12-14
 
 ### Changed
@@ -215,7 +221,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Webhook utilities:
   - `verify_webhook_signature()` - HMAC-SHA256 signature verification
   - `transform_webhook_payload()` - GoFetch → Apify payload transformation
-  - `generate_webhook_config()` - VWD-compatible webhook URL generation
+  - `generate_webhook_config()` - per-event webhook URL generation
   - `WebhookEventType` enum (compatible with `apify_shared.consts`)
 - Exception classes:
   - `GoFetchError` - base exception

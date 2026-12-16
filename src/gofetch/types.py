@@ -133,7 +133,7 @@ class QuoteKind(str, Enum):
 
 class RunStatus(NamedTuple):
     """
-    Compatible with VWD's RunStatus namedtuple.
+    Run status as a named tuple.
 
     Used for return values from scraper run methods.
     """

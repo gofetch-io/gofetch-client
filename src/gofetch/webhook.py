@@ -246,13 +246,13 @@ def generate_webhook_config(
     events: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Generate webhook configurations for VWD-style webhook URLs.
+    Generate webhook configurations for path-style webhook URLs.
 
-    This function generates webhook configs in the format expected by
-    the VWD backend's existing webhook system.
+    Each event gets its own URL on your webhook endpoint, with the scraper
+    type, event, bulk group ID and social profile ID encoded in the path.
 
     Args:
-        base_url: Base URL for webhooks (e.g., "https://api.vwd.ai")
+        base_url: Base URL for webhooks (e.g., "https://example.com")
         scraper_type: Scraper type (e.g., "instagram_posts")
         bulk_group_id: Optional bulk group ID
         social_profile_id: Optional social profile ID
@@ -263,16 +263,16 @@ def generate_webhook_config(
 
     Example:
         webhooks = generate_webhook_config(
-            base_url="https://api.vwd.ai",
+            base_url="https://example.com",
             scraper_type="instagram_posts",
             bulk_group_id="group123",
             social_profile_id=456
         )
         # Returns:
         # [
-        #     {"request_url": "https://api.vwd.ai/apify/webhook/instagram_posts/succeeded/group123/456", "event_types": ["ACTOR.RUN.SUCCEEDED"]},
-        #     {"request_url": "https://api.vwd.ai/apify/webhook/instagram_posts/failed/group123/456", "event_types": ["ACTOR.RUN.FAILED"]},
-        #     {"request_url": "https://api.vwd.ai/apify/webhook/instagram_posts/timed_out/group123/456", "event_types": ["ACTOR.RUN.TIMED_OUT"]},
+        #     {"request_url": "https://example.com/apify/webhook/instagram_posts/succeeded/group123/456", "event_types": ["ACTOR.RUN.SUCCEEDED"]},
+        #     {"request_url": "https://example.com/apify/webhook/instagram_posts/failed/group123/456", "event_types": ["ACTOR.RUN.FAILED"]},
+        #     {"request_url": "https://example.com/apify/webhook/instagram_posts/timed_out/group123/456", "event_types": ["ACTOR.RUN.TIMED_OUT"]},
         # ]
     """
     if events is None:
