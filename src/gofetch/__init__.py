@@ -75,7 +75,7 @@ from gofetch.webhook_client import (
 # Apify compatibility alias
 ApifyClient = GoFetchClient
 
-__version__ = "0.8.1"
+__version__ = "0.8.2"
 
 __all__ = [
     "APIError",
