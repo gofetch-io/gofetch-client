@@ -122,8 +122,9 @@ common Apify key spellings (`directUrls`, `resultsLimit`, `startUrls`, `onlyPost
 ## Supported Platforms
 
 Every scraper is a `scraper_type` you pass to `client.actor(...)`. `run_input` goes to the API
-unchanged, so the keys below are the API's own. Billing is per returned item (post, comment,
-SERP query, probe row); rates are on your dashboard.
+unchanged, so the keys below are the API's own. Billing is per delivered result (post, comment,
+SERP query, probe row); status rows for targets that could not be read, such as a `blocked` probe,
+are returned but not billed. Rates are on your dashboard.
 
 | `scraper_type` | Returns | Key inputs |
 |---|---|---|
@@ -510,9 +511,10 @@ Apify-compatible; the event name is in the `X-Event-Type` header and the deliver
 ```
 
 `status` is one of `SUCCEEDED`, `FAILED`, `TIMED-OUT`, `ABORTED`. `usageTotalUsd` is what the job
-was charged in USD (the job's `actual_cost`). `job.failed`, `job.timed_out` and `job.cancelled`
-report `0`: those outcomes charge nothing. A timed-out job whose results arrive late is charged
-then, and sends `job.completed` with that charge. Redeliveries resend the body as originally
+was charged in USD (the job's `actual_cost`). `job.failed` and `job.timed_out` report `0`: those
+outcomes charge nothing. When you cancel a job, or its `maxTotalChargeUsd` stops it, `job.cancelled`
+carries the charge for the rows it delivered, `0` if none. A timed-out job whose results arrive late
+is charged then, and sends `job.completed` with that charge. Redeliveries resend the body as originally
 recorded, so events from before this field existed replay without it (`usageTotalUsd` reads
 `None`).
 
