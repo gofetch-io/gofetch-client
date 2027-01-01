@@ -202,8 +202,8 @@ class TestDatasetCollectionClient:
     def test_iterate_pages_until_exhausted(self):
         http = MagicMock()
         http.get.side_effect = [
-            _rows_page([{"slug": "a"}, {"slug": "b"}], total=3),
-            _rows_page([{"slug": "c"}], total=3, offset=2),
+            _rows_page([{"slug": "a"}, {"slug": "b"}], total=3, limit=2),
+            _rows_page([{"slug": "c"}], total=3, offset=2, limit=2),
         ]
 
         rows = list(DatasetCollectionClient(http).iterate())
@@ -414,6 +414,21 @@ class TestPullAndIterate:
 
         assert len(rows) == 2
         assert http.get.call_count == 1
+
+    def test_short_and_empty_pages_before_the_total_do_not_end_or_shift_the_walk(self):
+        http = MagicMock()
+        http.post.side_effect = _routed({"/pull/": MOCK_PULL_OK, "/ack/": MOCK_ACKED})
+        http.get.side_effect = [
+            _rows_page([{"h": "a"}], total=6, limit=2),
+            _rows_page([], total=6, offset=2, limit=2),
+            _rows_page([{"h": "e"}, {"h": "f"}], total=6, offset=4, limit=2),
+        ]
+
+        rows = list(DatasetFeedClient(http, "creator-feed").pull_and_iterate(page_size=2))
+
+        assert [r["h"] for r in rows] == ["a", "e", "f"]
+        assert [c.kwargs["params"]["offset"] for c in http.get.call_args_list] == [0, 2, 4]
+        assert self._acked(http)
 
     def test_dataset_paused_propagates_and_never_acks(self):
         """The pause is checked BEFORE the open batch is re-served, so pull()
@@ -726,8 +741,8 @@ class TestDatasetBatchClient:
     def test_rows_pages_through_the_batch(self):
         http = MagicMock()
         http.get.side_effect = [
-            _rows_page([{"h": "a"}], total=2),
-            _rows_page([{"h": "b"}], total=2, offset=1),
+            _rows_page([{"h": "a"}], total=2, limit=1),
+            _rows_page([{"h": "b"}], total=2, offset=1, limit=1),
         ]
 
         rows = list(DatasetBatchClient(http, "creator-feed", "api-x").iterate_rows())
@@ -933,8 +948,8 @@ class TestAsyncDatasets:
     async def test_iterate(self):
         http = AsyncMock()
         http.get.side_effect = [
-            _rows_page([{"slug": "a"}], total=2),
-            _rows_page([{"slug": "b"}], total=2, offset=1),
+            _rows_page([{"slug": "a"}], total=2, limit=1),
+            _rows_page([{"slug": "b"}], total=2, offset=1, limit=1),
         ]
 
         rows = [r async for r in AsyncDatasetCollectionClient(http).iterate()]
@@ -978,6 +993,22 @@ class TestAsyncDatasets:
                 raise RuntimeError("consumer blew up")
 
         assert not any("/ack/" in call[0][0] for call in http.post.call_args_list)
+
+    async def test_short_and_empty_pages_before_the_total_do_not_end_or_shift_the_walk(self):
+        http = AsyncMock()
+        http.post.side_effect = _routed({"/pull/": MOCK_PULL_OK, "/ack/": MOCK_ACKED})
+        http.get.side_effect = [
+            _rows_page([{"h": "a"}], total=6, limit=2),
+            _rows_page([], total=6, offset=2, limit=2),
+            _rows_page([{"h": "e"}, {"h": "f"}], total=6, offset=4, limit=2),
+        ]
+        feed = AsyncDatasetFeedClient(http, "creator-feed")
+
+        rows = [r async for r in feed.pull_and_iterate(page_size=2)]
+
+        assert [r["h"] for r in rows] == ["a", "e", "f"]
+        assert [c.kwargs["params"]["offset"] for c in http.get.call_args_list] == [0, 2, 4]
+        assert any("/ack/" in call[0][0] for call in http.post.call_args_list)
 
     async def test_a_page_without_a_total_is_not_read_as_the_last_page(self):
         """The async twin must not under-read and then ack either."""
