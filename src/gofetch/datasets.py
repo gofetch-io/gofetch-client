@@ -103,6 +103,8 @@ def _exhausted(response: dict[str, Any], page: ListPage, offset: int, limit: int
     exhaustion, and the ack is the charge, so an under-read there bills the
     customer for rows the SDK never handed them.
     """
+    if not page:
+        return True
     total = response.get("total")
     if isinstance(total, int):
         return offset >= total
@@ -117,7 +119,7 @@ def iter_rows(http: HTTPClient, path: str, *, page_size: int) -> Iterator[dict[s
         response = http.get(path, params={"limit": limit, "offset": offset})
         page = _as_page(response, offset, limit)
         yield from page
-        offset += page.limit or limit
+        offset += len(page)
         if _exhausted(response, page, offset, limit):
             return
 
@@ -133,7 +135,7 @@ async def aiter_rows(
         page = _as_page(response, offset, limit)
         for row in page:
             yield row
-        offset += page.limit or limit
+        offset += len(page)
         if _exhausted(response, page, offset, limit):
             return
 

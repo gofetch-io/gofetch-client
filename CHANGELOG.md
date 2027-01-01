@@ -12,7 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `client.dataset(job_id)`: `iterate_items()` and `list_items()` (sync and async) could return a row
   twice or stop early on a job with more than 100 rows when the API leaves rows out of a page
   (accounts on an exclusion list). They now step by the page the server served and stop at its
-  `total`, which still counts the rows left out. The dataset feed iterators page the same way.
+  `total`, which still counts the rows left out. This holds within one call: paging by hand with
+  `list_items(offset=..., limit=...)` can still repeat rows on such a job, because `limit` counts the
+  rows returned and `offset` is a server position. To read everything, use `iterate_items()`.
 - README: status rows for targets that could not be read are not billed, and `job.cancelled` carries
   the charge for the rows the job delivered (not always `0`).
 

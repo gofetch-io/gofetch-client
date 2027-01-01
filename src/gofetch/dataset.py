@@ -93,7 +93,12 @@ class DatasetClient:
         unwind: str | None = None,
         desc: bool | None = None,
     ) -> ListPage:
-        """Get all items as a :class:`~gofetch.ListPage` (a ``list`` with Apify page attributes)."""
+        """Get all items as a :class:`~gofetch.ListPage` (a ``list`` with Apify page attributes).
+
+        ``limit`` counts the rows returned, but ``offset`` is a server position that also counts
+        rows the server leaves out, so repeated calls with ``offset`` and ``limit`` can return a
+        row twice. To read everything, use ``iterate_items()`` or leave ``limit`` out.
+        """
         collected: list[dict[str, Any]] = []
         total = 0
         for items, page_total in self._iter_pages(offset):
@@ -180,7 +185,12 @@ class AsyncDatasetClient:
         unwind: str | None = None,
         desc: bool | None = None,
     ) -> ListPage:
-        """Get all items as a :class:`~gofetch.ListPage` (a ``list`` with Apify page attributes)."""
+        """Get all items as a :class:`~gofetch.ListPage` (a ``list`` with Apify page attributes).
+
+        ``limit`` counts the rows returned, but ``offset`` is a server position that also counts
+        rows the server leaves out, so repeated calls with ``offset`` and ``limit`` can return a
+        row twice. To read everything, use ``iterate_items()`` or leave ``limit`` out.
+        """
         collected: list[dict[str, Any]] = []
         total = 0
         async for items, page_total in self._iter_pages(offset):
